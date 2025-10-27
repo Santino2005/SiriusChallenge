@@ -11,7 +11,7 @@ public class EmailChainConfig {
 
     @Bean
     public EmailHandler emailChain(SendGridHandler sendGrid, SparkPostHandler sparkPost) {
-        sendGrid.setNext(sparkPost);
-        return sendGrid;
+        sparkPost.setNext(sendGrid);
+        return sparkPost;
     }
 }

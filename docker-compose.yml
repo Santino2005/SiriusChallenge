@@ -1,7 +1,21 @@
 services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "${DATABASE_URL}"
+    ports:
+      - "${API_PORT}:8080"
+    depends_on:
+      - db
+    volumes:
+      - gradle-cache:/home/gradle/.gradle
+
   db:
     image: postgres:alpine
-    container_name: challenge-db
     environment:
       POSTGRES_USER: ${DATABASE_USERNAME}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
@@ -12,16 +26,6 @@ services:
       - .env
     volumes:
       - db:/var/lib/postgresql/data
-
-  snippet-service:
-    build: .
-    container_name: email-service
-    ports:
-      - "${API_PORT}:8080"
-    env_file:
-      - .env
-    depends_on:
-      - db
 
 volumes:
   db:

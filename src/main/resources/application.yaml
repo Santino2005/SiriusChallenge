@@ -20,6 +20,5 @@ spring:
 
 sendgrid:
   api-key: ${SENDGRID_API_KEY}
-
 sparkpost:
   api-key: ${SPARKPOST_SENDER_EMAIL}
