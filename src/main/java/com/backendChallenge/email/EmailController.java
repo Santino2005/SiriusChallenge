@@ -1,6 +1,7 @@
 package com.backendChallenge.email;
 
 import com.backendChallenge.email.dto.EmailRequest;
+import com.backendChallenge.result.EmailResult;
 import com.backendChallenge.result.Result;
 import com.backendChallenge.user.User;
 import com.backendChallenge.user.UserService;
@@ -28,9 +29,9 @@ public class EmailController {
     @PostMapping("/send")
     public ResponseEntity<?> sendEmail(@RequestBody EmailRequest request, @AuthenticationPrincipal Jwt jwt) {
         User user = userService.existingUser(jwt);
-        Result result = emailService.sendEmail(user,request.to(),request.subject(), request.body());
+        EmailResult result = emailService.sendEmail(user,request.to(),request.subject(), request.body());
         if (result.successful()) {
-            return ResponseEntity.ok(result.message());
+            return ResponseEntity.ok(result.message() + " with provider: " + result.provider());
         }
         return ResponseEntity.badRequest().body(result.message());
     }

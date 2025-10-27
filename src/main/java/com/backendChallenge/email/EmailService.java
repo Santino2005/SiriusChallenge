@@ -24,7 +24,7 @@ public class EmailService {
         this.emailRepository = emailRepository;
     }
 
-    public Result sendEmail(User user, String to, String subject, String body) {
+    public EmailResult sendEmail(User user, String to, String subject, String body) {
         LocalDate today = LocalDate.now(user.getZone());
         long sentToday = emailRepository.countByUserIdAndDate(user.getId(), today);
         if (sentToday >= 1000) {

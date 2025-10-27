@@ -26,9 +26,9 @@ public class SendGridProvider implements EmailProviders {
     }
 
     @Override
-    public EmailResult sendEmail(String to, String from, String subject, String body){
+    public EmailResult sendEmail(String from, String to, String subject, String body){
         log.info("Preparing to send email from '{}' to '{}'", from, to);
-        Mail mail = generateMail(to, from, subject, body);
+        Mail mail = generateMail(from, to, subject, body);
         Request request = new Request();
         request.setMethod(Method.POST);
         request.setEndpoint("mail/send");
@@ -48,10 +48,10 @@ public class SendGridProvider implements EmailProviders {
         }
     }
 
-    private Mail generateMail(String to, String from, String subject, String body){
+    private Mail generateMail(String from, String to, String subject, String body) {
         Email emailSender = new Email(from);
         Email emailReceiver = new Email(to);
-        Content content = new Content("text/plain",body);
-        return new Mail(emailSender,subject,emailReceiver,content);
+        Content content = new Content("text/plain", body);
+        return new Mail(emailSender, subject, emailReceiver, content);
     }
 }
